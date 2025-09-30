@@ -1,5 +1,17 @@
 Rails.application.routes.draw do
-  resources :reviewers
+  
+
+  scope :admin, as: :admin do
+    resources :sections
+    resources :reviewers
+  end
+
+  # Path change is to mimic the URL of the live site
+  resources :reviewers, only: [:show]
+  get "/reviewer/:id", to: redirect("/reviewers/%{id}"), as: :reviewer_path
+
+
+  
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

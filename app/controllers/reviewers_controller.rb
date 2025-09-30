@@ -6,7 +6,7 @@ class ReviewersController < ApplicationController
     @reviewers = Reviewer.all
   end
 
-  # GET /reviewers/1 or /reviewers/1.json
+  # GET /reviewers/free-
   def show
   end
 
@@ -60,11 +60,20 @@ class ReviewersController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_reviewer
-      @reviewer = Reviewer.find(params.expect(:id))
+      id = params.expect(:id)
+      if (Integer(id) rescue nil) 
+        #TODO: redirect to slug
+        @reviewer = Reviewer.find(id)
+        redirect_to(reviewer_path(@reviewer.slug))
+      else
+        slug = id
+        @reviewer = Reviewer.find_by_slug(slug)
+      end
+      
     end
 
     # Only allow a list of trusted parameters through.
     def reviewer_params
-      params.expect(reviewer: [ :name, :description_html, :subtitle ])
+      params.expect(reviewer: [ :name, :description_html, :subtitle, :slug ])
     end
 end

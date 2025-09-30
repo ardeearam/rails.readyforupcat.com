@@ -1,15 +1,45 @@
 <% content_for :title, "Showing reviewer" %>
 
-<div class="md:w-2/3 w-full">
+<div class="w-full">
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
 
-  <h1 class="font-bold text-4xl">Showing reviewer</h1>
+  <section class="relative bg-gradient-to-br from-blue-50 via-white to-indigo-100 py-10 min-h-screen">
+  <div class="relative z-10 mx-auto max-w-3xl px-6 text-center">
+    <h1 class="text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+      <%=@reviewer.name%>
+      <% if @reviewer.free && @reviewer.available %>
+      <span class="inline pb-1 bg-yellow-100 text-red-800 text-base relative bottom-3 font-bold px-3 py-1 rounded-full">
+        Free
+      </span>
+      <% end %>
+    </h1>
 
-  <%= render @reviewer %>
+    <div class="mt-4 text-xl text-gray-700 mb-8">
+      <%= @reviewer.description_html %>
+    </div>
 
-  <%= link_to "Edit this reviewer", edit_reviewer_path(@reviewer), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to reviewers", reviewers_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Destroy this reviewer", @reviewer, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
-</div>
+    <% if false %>
+    <a href="{% url 'login_and_redirect_back'%}?url={{question_url|urlencode}}" class="inline-block rounded-lg bg-green-600 px-8 py-3 text-lg font-semibold text-white shadow-lg hover:bg-green-700 transition">
+      Get Started
+    </a>
+    <% else %>
+    <form action="" method="post">
+      {% csrf_token %}
+      <input type="submit" value="Get Started" class="inline-block rounded-lg bg-green-600 px-8 py-3 text-lg font-semibold text-white shadow-lg hover:bg-green-700 transition hover:cursor-pointer">
+    </form>
+    <% end %>
+  </div>
+</section>
+
+
+
+  <% if false %>
+    <h1 class="font-bold text-4xl">Showing reviewer</h1>
+    <%= render @reviewer %>
+    <%= link_to "Edit this reviewer", edit_reviewer_path(@reviewer), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <%= link_to "Back to reviewers", reviewers_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+    <%= button_to "Destroy this reviewer", @reviewer, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+  <% end %>
+  </div>
